@@ -446,8 +446,14 @@ body.black #black{display:block}
 #tb-canli:hover{border-color:var(--ok)}
 #tb-canli.on{background:#e3f6e9;border-color:var(--ok);color:var(--ok)}
 #tb-canli.on.kopuk{background:#fff3d6;border-color:#d9a21a;color:#8a5a00}
-.hoca-giris{display:none!important}
-body.student .hoca-giris{display:grid!important}
+.hoca-giris{display:none!important;align-items:center;gap:4px;font:700 13px/1 "Segoe UI",system-ui,sans-serif;border:1.5px solid var(--line);border-radius:99px;padding:8px 11px;background:#fff;cursor:pointer;color:var(--ink);white-space:nowrap}
+.hoca-giris:hover{border-color:var(--accent);color:var(--accent)}
+body.student .hoca-giris{display:inline-flex!important}
+.lobi-hoca{margin-top:.8rem;border:none;background:none;color:var(--muted);font:inherit;font-size:.7rem;text-decoration:underline;cursor:pointer}
+.lobi-hoca:hover{color:var(--accent)}
+#modal form .row input[type=password],#modal form .row input[type=text]{flex:1;min-width:0}
+.mbody input[type=password]{font:inherit;width:100%;border:2px solid var(--line);border-radius:10px;padding:8px;letter-spacing:.05em}
+@media (max-width:620px){body.student .hoca-giris{display:none!important}}
 .lv-sar{min-width:0}
 .lvbar{display:none;align-items:center;gap:.4rem;flex-wrap:wrap;margin:.1rem 0 .45rem;padding:.3rem .55rem;border:1.5px dashed #9fc5ae;border-radius:12px;background:#f3fbf6;font-size:.72rem}
 body.canli .lvbar{display:flex}
@@ -501,11 +507,18 @@ ol.lb-list li{margin:.15em 0;break-inside:avoid}
 .lb-p{float:right;font-weight:900;color:var(--accent);margin-left:.6em}
 @media print{.lvbar,.lv-panel,.lobby,.qs-lv,.leaderboard{display:none!important}}
 
+/* ---------- öğrenci destesi (cevapsız) ve ödev kutusu ---------- */
+.mcq li.secili{border-color:var(--accent);background:var(--accent-soft);font-weight:700}
+.odev-kutu{display:flex;gap:1rem;align-items:center}
+.odev-kutu .odev-qr{width:min(22vh,8.5rem);aspect-ratio:1/1;flex:0 0 auto}
+.odev-kutu .odev-qr svg{width:100%;height:100%;display:block}
+.odev-kutu p{margin:.3em 0}
+
 </style>
 <style>:root{--accent:#b4481f;--accent-2:#c98512;--accent-soft:#fbede5}</style>
 </head>
 <body data-week="14" data-title="Week 14 · Irregular Migration" data-course="EHM2013" data-canli="https://ehm2013.serkanvela2.workers.dev" data-mode="ogrenci">
-<script type="application/json" id="hoca-paket">{"tuz": "OV2wW3QrIdaMit+/+8R1ew==", "iv": "3pkPjQE0Ah6G9Tva", "dongu": 200000, "veri": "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"}</script>
+<script type="application/json" id="hoca-paket">{"tuz": "9qK3EPxRL80sIXLNHNFVBg==", "iv": "t82IYyJCpPgV2mWD", "dongu": 200000, "veri": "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"}</script>
 <main id="deck">
 
 
@@ -612,16 +625,7 @@ ol.lb-list li{margin:.15em 0;break-inside:avoid}
 <section class="slide" data-block="1" data-min="5" data-title="Definitions match">
   <p class="kicker">Vocabulary practice</p>
   <h2>Match the terms with their definitions</h2>
-  <div class="match">
-    <div class="pair"><span>migrant</span><span>a person who moves away from their usual home, inside a country or across a border, for any reason</span></div>
-    <div class="pair"><span>refugee</span><span>a person who has fled their country because of war, violence or persecution and cannot safely return</span></div>
-    <div class="pair"><span>asylum seeker</span><span>a person who has asked for international protection but whose request has not been decided yet</span></div>
-    <div class="pair"><span>irregular migration</span><span>movement that takes place outside the laws of the countries involved</span></div>
-    <div class="pair"><span>smuggling</span><span>helping someone to cross a border illegally in exchange for money</span></div>
-    <div class="pair"><span>trafficking</span><span>moving or controlling people by force or deception in order to exploit them</span></div>
-    <div class="pair"><span>push factor</span><span>a problem that makes people want to leave their home</span></div>
-    <div class="pair"><span>pull factor</span><span>an advantage that attracts people to a new place</span></div>
-  </div>
+  <div class="match cozumsuz"><ul class="m-terimler"><li>migrant</li><li>refugee</li><li>asylum seeker</li><li>irregular migration</li><li>smuggling</li><li>trafficking</li><li>push factor</li><li>pull factor</li></ul><ul class="m-tanimlar"><li>a person who has fled their country because of war, violence or persecution and cannot safely return</li><li>a problem that makes people want to leave their home</li><li>movement that takes place outside the laws of the countries involved</li><li>an advantage that attracts people to a new place</li><li>a person who has asked for international protection but whose request has not been decided yet</li><li>helping someone to cross a border illegally in exchange for money</li><li>moving or controlling people by force or deception in order to exploit them</li><li>a person who moves away from their usual home, inside a country or across a border, for any reason</li></ul></div>
 </section>
 
 <section class="slide" data-block="1" data-min="2" data-title="Reading tip: pacing">
@@ -653,26 +657,26 @@ ol.lb-list li{margin:.15em 0;break-inside:avoid}
   <p class="kicker">Check your understanding</p>
   <h2>Answer without looking back at the text</h2>
   <div class="quiz">
-    <div class="mcq"><p class="q">1. According to the text, "migrant" is…</p><ul><li>a legal term only for refugees</li><li data-ok>a general word for people who move</li><li>another word for asylum seeker</li><li>always a negative word</li></ul></div>
-    <div class="mcq"><p class="q">2. Why do international organisations tend to avoid "illegal migrant"?</p><ul><li>It is too long.</li><li data-ok>An action can be illegal, but a person cannot.</li><li>It means "refugee".</li><li>It is a new expression.</li></ul></div>
-    <div class="mcq"><p class="q">3. Which statement about smuggling is true?</p><ul><li>It always involves force.</li><li data-ok>The migrant usually agrees to the journey.</li><li>It can happen without crossing a border.</li><li>It is a crime against the person.</li></ul></div>
-    <div class="mcq"><p class="q">4. An asylum seeker is someone who…</p><ul><li>has already received refugee status</li><li>works for a smuggler</li><li data-ok>is waiting for a decision on their request for protection</li><li>has been deported</li></ul></div>
-    <div class="mcq"><p class="q">5. In paragraph 3, <i>deception</i> means…</p><ul><li>payment</li><li data-ok>making someone believe something that is not true</li><li>a long journey</li><li>an official document</li></ul></div>
-    <div class="mcq"><p class="q">6. What is the "important question" for engineers?</p><ul><li>How to build cheaper boats</li><li data-ok>How technology can protect borders and human lives at the same time</li><li>How to make smartphones cheaper</li><li>How to stop all migration</li></ul></div>
+    <div class="mcq"><p class="q">1. According to the text, "migrant" is…</p><ul><li>a legal term only for refugees</li><li>a general word for people who move</li><li>another word for asylum seeker</li><li>always a negative word</li></ul></div>
+    <div class="mcq"><p class="q">2. Why do international organisations tend to avoid "illegal migrant"?</p><ul><li>It is too long.</li><li>An action can be illegal, but a person cannot.</li><li>It means "refugee".</li><li>It is a new expression.</li></ul></div>
+    <div class="mcq"><p class="q">3. Which statement about smuggling is true?</p><ul><li>It always involves force.</li><li>The migrant usually agrees to the journey.</li><li>It can happen without crossing a border.</li><li>It is a crime against the person.</li></ul></div>
+    <div class="mcq"><p class="q">4. An asylum seeker is someone who…</p><ul><li>has already received refugee status</li><li>works for a smuggler</li><li>is waiting for a decision on their request for protection</li><li>has been deported</li></ul></div>
+    <div class="mcq"><p class="q">5. In paragraph 3, <i>deception</i> means…</p><ul><li>payment</li><li>making someone believe something that is not true</li><li>a long journey</li><li>an official document</li></ul></div>
+    <div class="mcq"><p class="q">6. What is the "important question" for engineers?</p><ul><li>How to build cheaper boats</li><li>How technology can protect borders and human lives at the same time</li><li>How to make smartphones cheaper</li><li>How to stop all migration</li></ul></div>
   </div>
 </section>
 
 <section class="slide" data-block="1" data-min="4" data-title="Smuggling or trafficking?">
   <p class="kicker">Apply the definitions</p>
   <h2>Smuggling or trafficking? Classify the cases.</h2>
-  <div class="sort" data-cols="Smuggling|Trafficking">
+  <div class="sort cozumsuz" data-cols="Smuggling|Trafficking">
     <ul>
-      <li data-c="0">A man pays a driver €2,000 to take him across the border in a lorry. At the destination, they go separate ways.</li>
-      <li data-c="1">A woman is promised a job as a waitress abroad. When she arrives, her passport is taken and she is forced to work without pay.</li>
-      <li data-c="0">A group of people pay for places on a boat to reach an island. The organiser takes the money and leaves.</li>
-      <li data-c="1">Children are taken from their village and forced to beg in a big city in the same country.</li>
-      <li data-c="0">Someone collects money from migrants to help them avoid border checks.</li>
-      <li data-c="1">Workers are recruited with false promises and then kept in a factory under threats.</li>
+      <li>A man pays a driver €2,000 to take him across the border in a lorry. At the destination, they go separate ways.</li>
+      <li>A woman is promised a job as a waitress abroad. When she arrives, her passport is taken and she is forced to work without pay.</li>
+      <li>A group of people pay for places on a boat to reach an island. The organiser takes the money and leaves.</li>
+      <li>Children are taken from their village and forced to beg in a big city in the same country.</li>
+      <li>Someone collects money from migrants to help them avoid border checks.</li>
+      <li>Workers are recruited with false promises and then kept in a factory under threats.</li>
     </ul>
   </div>
 </section>
@@ -707,14 +711,14 @@ ol.lb-list li{margin:.15em 0;break-inside:avoid}
   <p class="kicker">Practice</p>
   <h2>Choose the most careful, academic version</h2>
   <div class="quiz">
-    <div class="mcq"><p class="q">1. "Technology solves all border problems."</p><ul><li>Technology always solves border problems.</li><li data-ok>Technology may help to solve some border problems.</li><li>Technology never solves problems.</li></ul></div>
-    <div class="mcq"><p class="q">2. "Everyone uses a smartphone during the journey."</p><ul><li data-ok>Most migrants seem to rely on smartphones during their journeys.</li><li>All migrants use smartphones all the time.</li><li>Nobody uses a smartphone.</li></ul></div>
-    <div class="mcq"><p class="q">3. "Climate change causes migration."</p><ul><li>Climate change causes all migration.</li><li data-ok>Climate change is likely to be one of several factors behind migration.</li><li>Climate change has nothing to do with migration.</li></ul></div>
-    <div class="mcq"><p class="q">4. "Drones will stop smugglers."</p><ul><li>Drones will definitely stop every smuggler.</li><li>Drones never work.</li><li data-ok>Drones could make smuggling more difficult in some areas.</li></ul></div>
+    <div class="mcq"><p class="q">1. "Technology solves all border problems."</p><ul><li>Technology always solves border problems.</li><li>Technology may help to solve some border problems.</li><li>Technology never solves problems.</li></ul></div>
+    <div class="mcq"><p class="q">2. "Everyone uses a smartphone during the journey."</p><ul><li>Most migrants seem to rely on smartphones during their journeys.</li><li>All migrants use smartphones all the time.</li><li>Nobody uses a smartphone.</li></ul></div>
+    <div class="mcq"><p class="q">3. "Climate change causes migration."</p><ul><li>Climate change causes all migration.</li><li>Climate change is likely to be one of several factors behind migration.</li><li>Climate change has nothing to do with migration.</li></ul></div>
+    <div class="mcq"><p class="q">4. "Drones will stop smugglers."</p><ul><li>Drones will definitely stop every smuggler.</li><li>Drones never work.</li><li>Drones could make smuggling more difficult in some areas.</li></ul></div>
   </div>
   <div class="card tip" style="margin-top:.8rem">
     <p><b>Now you:</b> make this sentence more careful — <i>"Young engineers want to live abroad."</i></p>
-    <details class="reveal"><summary>Possible answers</summary><i>Many young engineers seem to be interested in working abroad.</i> / <i>Some young engineers may prefer to live abroad for a few years.</i></details>
+    <div class="writepad" data-id="w14-careful" data-rows="2" data-soru="Make this sentence more careful: Young engineers want to live abroad." data-ph="Many young engineers…" data-targets="may|seem to|tend to|many|some"></div>
   </div>
 </section>
 
@@ -730,7 +734,6 @@ ol.lb-list li{margin:.15em 0;break-inside:avoid}
     <div class="card">
       <h3>🧩 Odd one out</h3>
       <p>passport · visa · residence permit · <b>?</b> · border</p>
-      <details class="reveal"><summary>Answer</summary><b>border</b> — the others are official documents.</details>
     </div>
     <div class="card">
       <h3>💡 Did you know?</h3>
@@ -743,7 +746,7 @@ ol.lb-list li{margin:.15em 0;break-inside:avoid}
 <section class="slide" data-block="2" data-min="6" data-title="Team quiz">
   <p class="kicker">Lesson 2 · Team quiz</p>
   <h2>Welcome back! What do you remember?</h2>
-  <div class="quizshow kilitli" data-kilit="0"></div>
+  <div class="quizshow kilitli"></div>
 </section>
 
 <section class="slide" data-block="2" data-min="4" data-title="For-and-against essay">
@@ -776,16 +779,16 @@ ol.lb-list li{margin:.15em 0;break-inside:avoid}
 <section class="slide" data-block="2" data-min="5" data-title="Sort the arguments">
   <p class="kicker">Planning</p>
   <h2>AI surveillance at borders: for or against?</h2>
-  <div class="sort" data-cols="For|Against">
+  <div class="sort cozumsuz" data-cols="For|Against">
     <ul>
-      <li data-c="0">Thermal cameras and drones can find boats in danger and help to save lives at sea.</li>
-      <li data-c="0">Automatic systems can watch long, remote borders 24 hours a day.</li>
-      <li data-c="0">Data analysis may help police to identify smuggling and trafficking networks.</li>
-      <li data-c="0">Fewer officers would need to work in dangerous or extreme conditions.</li>
-      <li data-c="1">Facial recognition may make mistakes, especially with some groups of people.</li>
-      <li data-c="1">Collecting biometric data raises serious privacy and human rights concerns.</li>
-      <li data-c="1">The systems are very expensive to build and maintain.</li>
-      <li data-c="1">Strict surveillance may push people towards longer and more dangerous routes.</li>
+      <li>Thermal cameras and drones can find boats in danger and help to save lives at sea.</li>
+      <li>Automatic systems can watch long, remote borders 24 hours a day.</li>
+      <li>Data analysis may help police to identify smuggling and trafficking networks.</li>
+      <li>Fewer officers would need to work in dangerous or extreme conditions.</li>
+      <li>Facial recognition may make mistakes, especially with some groups of people.</li>
+      <li>Collecting biometric data raises serious privacy and human rights concerns.</li>
+      <li>The systems are very expensive to build and maintain.</li>
+      <li>Strict surveillance may push people towards longer and more dangerous routes.</li>
     </ul>
   </div>
 </section>
@@ -795,10 +798,10 @@ ol.lb-list li{margin:.15em 0;break-inside:avoid}
   <h2>Complete the essay with linking words</h2>
   <div class="gap letter-doc" data-bank="may;On the one hand;In addition;On the other hand;might;Furthermore;All things considered">
     <p><b>Should governments use AI-powered surveillance at their borders?</b></p>
-    <p>In recent years, many countries have started to use drones, thermal cameras and artificial intelligence to monitor their borders. Although these technologies [[may|might|could]] bring benefits, they also raise serious questions.</p>
-    <p>[[On the one hand|Firstly|To begin with]], supporters argue that modern surveillance can save lives. Thermal cameras can detect small boats at night, so rescue teams can reach people in danger more quickly. [[In addition|Furthermore|Moreover|What is more]], data analysis may help police to identify smuggling networks.</p>
-    <p>[[On the other hand|However]], opponents claim that these systems threaten privacy and human rights. Facial recognition software sometimes makes mistakes, and innocent people [[might|may|could]] be stopped or questioned. [[Furthermore|Moreover|In addition|What is more]], the systems are very expensive, and strict controls may push people towards more dangerous routes.</p>
-    <p>[[All things considered|In conclusion|To sum up|On balance]], AI surveillance at borders appears to have both advantages and disadvantages. In my opinion, it should be used mainly to save lives, and only under clear rules that protect personal data.</p>
+    <p>In recent years, many countries have started to use drones, thermal cameras and artificial intelligence to monitor their borders. Although these technologies [[?]] bring benefits, they also raise serious questions.</p>
+    <p>[[?]], supporters argue that modern surveillance can save lives. Thermal cameras can detect small boats at night, so rescue teams can reach people in danger more quickly. [[?]], data analysis may help police to identify smuggling networks.</p>
+    <p>[[?]], opponents claim that these systems threaten privacy and human rights. Facial recognition software sometimes makes mistakes, and innocent people [[?]] be stopped or questioned. [[?]], the systems are very expensive, and strict controls may push people towards more dangerous routes.</p>
+    <p>[[?]], AI surveillance at borders appears to have both advantages and disadvantages. In my opinion, it should be used mainly to save lives, and only under clear rules that protect personal data.</p>
   </div>
 </section>
 
@@ -807,13 +810,13 @@ ol.lb-list li{margin:.15em 0;break-inside:avoid}
   <h2>Translate. Try first — then compare with the model.</h2>
   <div class="cols">
     <div>
-      <div class="trans"><p class="src">Mülteciler, hayatlarının tehlikede olacağı bir ülkeye geri gönderilemez.</p><p class="model">Refugees cannot be sent back to a country where their lives would be in danger.</p></div>
-      <div class="trans"><p class="src">Göçmen kaçakçılığı, devletin sınırlarına karşı işlenen bir suçtur.</p><p class="model">Migrant smuggling is a crime against a state's borders.</p></div>
-      <div class="trans"><p class="src">Birçok göçmen, yolculuk sırasında akıllı telefonlara güveniyor gibi görünmektedir.</p><p class="model">Many migrants seem to rely on smartphones during the journey.</p></div>
+      <div class="trans"><p class="src">Mülteciler, hayatlarının tehlikede olacağı bir ülkeye geri gönderilemez.</p></div>
+      <div class="trans"><p class="src">Göçmen kaçakçılığı, devletin sınırlarına karşı işlenen bir suçtur.</p></div>
+      <div class="trans"><p class="src">Birçok göçmen, yolculuk sırasında akıllı telefonlara güveniyor gibi görünmektedir.</p></div>
     </div>
     <div>
-      <div class="trans"><p class="src">Öte yandan, yüz tanıma sistemleri hata yapabilir.</p><p class="model">On the other hand, facial recognition systems may make mistakes.</p></div>
-      <div class="trans" data-dir="en-tr"><p class="src">Trafficking can happen even without crossing a border.</p><p class="model">İnsan ticareti, sınır geçilmeden bile gerçekleşebilir.</p></div>
+      <div class="trans"><p class="src">Öte yandan, yüz tanıma sistemleri hata yapabilir.</p></div>
+      <div class="trans" data-dir="en-tr"><p class="src">Trafficking can happen even without crossing a border.</p></div>
     </div>
   </div>
 </section>
@@ -831,7 +834,8 @@ ol.lb-list li{margin:.15em 0;break-inside:avoid}
       </ol>
       <p><b>Opinion:</b> We believe that… · In our view, …<br><b>Partly agree:</b> That's a fair point, but… · We accept that…, however…<br><b>Disagree politely:</b> I'm afraid we don't agree, because… · That may be true in some cases, but…<br><b>Ask:</b> Could you give an example? · What evidence is there for that?</p>
     </div>
-    <div><div class="timer" data-sec="240" data-label="Preparation"></div></div>
+    <div><div class="timer" data-sec="240" data-label="Preparation"></div>
+      <div class="writepad" data-id="w14-debate" data-rows="5" data-soru="Your team's 3 best arguments for the debate (each with a reason or example)." data-ph="1. … because …"></div></div>
   </div>
 </section>
 
@@ -878,7 +882,8 @@ ol.lb-list li{margin:.15em 0;break-inside:avoid}
         <h3>🎟️ Exit ticket</h3>
         <p>Write <b>one careful (hedged) sentence</b> about today's topic. Use <i>may, tend to, seem to</i> or <i>many/some</i>.</p>
       </div>
-      <div class="writepad student-only" data-id="w14-homework" data-rows="8" data-minwords="180" data-file="for-and-against-essay" data-ph="Introduction: …" data-targets="On the one hand|In addition|On the other hand|However|may|tend to|All things considered"></div>
+      <div class="writepad" data-id="w14-exit" data-rows="3" data-soru="Exit ticket: write one careful (hedged) sentence about today's topic." data-ph="Many migrants seem to…" data-targets="may|tend to|seem to|many|some"></div>
+      <div class="odev-kutu card"></div>
     </div>
   </div>
   <div class="leaderboard card"></div>
@@ -3201,8 +3206,9 @@ var qrcode = function() {
 </script>
 <script>
 /* EHM2013 Mesleki İngilizce — interaktif sunum motoru
-   Tek dosya, çevrimdışı çalışır. Veriler (anket, puan, yazılar) yalnız bu tarayıcının localStorage'ında tutulur. */
-(function () {
+   Tek dosya, çevrimdışı çalışır. Yayın sürümünde öğrenci destesinde cevap yoktur; hoca destesi (notlar + cevaplar)
+   şifreli pakettedir ve hoca anahtarıyla, kurulumdan ÖNCE çözülüp öğrenci destesinin yerine konur. */
+(async function () {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -3281,10 +3287,22 @@ var qrcode = function() {
   }
   try { if ('speechSynthesis' in window) speechSynthesis.getVoices(); } catch (e) { /* yok say */ }
 
+  /* ---------------- şifreli hoca destesi ---------------- */
+  // Kayıtlı (sekme / "hatırla") hoca anahtarı varsa: paketi çöz → hoca destesini (notlar, cevaplar, yarışmalar) koy.
+  const SIFRELI = !!document.getElementById('hoca-paket');
+  let HOCA_ACIK = false;
+  if (SIFRELI) {
+    const k = anahtarAl();
+    if (k) {
+      try { const p = await paketCoz(k); $('#deck').innerHTML = p.deste; HOCA_ACIK = true; } catch (e) { anahtarSil(); }
+    }
+  }
+  const COZUMSUZ = SIFRELI && !HOCA_ACIK;   // öğrenci destesi: cevap yok
+
   /* ---------------- mod ve yakınlaştırma ---------------- */
   const ZORUNLU_OGRENCI = params.has('ogrenci') || params.has('student');
-  let STUDENT = ZORUNLU_OGRENCI || B.dataset.mode === 'ogrenci';
-  const SIFRELI = !!document.getElementById('hoca-paket');
+  let STUDENT = ZORUNLU_OGRENCI || (B.dataset.mode === 'ogrenci' && !HOCA_ACIK);
+  if (COZUMSUZ) B.classList.add('cozumsuz');
   const CANLI = (() => { const o = params.get('canli'); if (o && /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o)) return o; return (B.dataset.canli || '').replace(/\/$/, ''); })();
   const PRESENTER = params.has('sunucu') && !STUDENT;
   const HOSTED = B.dataset.host === 'artifact'; // claude.ai artifact: indirme/açılır pencere/yazdırma yok
@@ -3328,7 +3346,7 @@ var qrcode = function() {
       tbtn('🎲', 'Rastgele öğrenci seç (P)', openPicker, 'presenter'),
       tbtn('📝', 'Hoca notları (N)', toggleNotes, 'presenter'),
       el('button', { id: 'tb-canli', class: 'presenter', title: 'Canlı ders: QR, telefonlar, sıralama (L)', onclick: () => canliPanel() }, '📡 Canlı'),
-      tbtn('🔑', 'Hoca girişi', () => hocaGirisi(), 'hoca-giris'),
+      el('button', { class: 'hoca-giris', title: 'Hoca girişi (anahtar)', onclick: () => hocaGirisi() }, '🔑 Hoca girişi'),
       tbtn('🖥', 'Sunucu penceresi aç (S)', openPresenterWindow, 'presenter opt no-hosted'),
       tbtn('☰', 'Slayt listesi (O)', openOverview),
       tbtn('⛶', 'Tam ekran (F)', toggleFs, 'opt'),
@@ -3522,7 +3540,8 @@ var qrcode = function() {
       el('div', { class: 'row' },
         el('button', { class: 'b primary', onclick: () => { store.set('roster', ta.value.split('\n').map(x => x.trim()).filter(Boolean)); store.set('classSize', Math.max(1, +size.value || 40)); B.classList.toggle('student', stu.checked); pickPool = []; closeModal(); toast('Ayarlar kaydedildi'); } }, 'Kaydet'),
         el('button', { class: 'b', onclick: () => { Object.keys(clocks).forEach(k => delete clocks[k]); store.set(WEEK + ':clocks', clocks); tick(); toast('Ders saatleri sıfırlandı'); } }, 'Ders saatlerini sıfırla'),
-        el('button', { class: 'b', onclick: () => { store.keys(WEEK + ':').forEach(k => store.del(k)); location.reload(); } }, 'Bu haftanın tüm sınıf verilerini sil')));
+        el('button', { class: 'b', onclick: () => { store.keys(WEEK + ':').forEach(k => store.del(k)); location.reload(); } }, 'Bu haftanın tüm sınıf verilerini sil'),
+        SIFRELI || anahtarAl() ? el('button', { class: 'b', onclick: hocaCikis }, '🔒 Hoca oturumunu kapat') : null));
     openModal('⚙ Ayarlar', wrap, 'settings');
   }
   function setZoom(z) { zoom = Math.round(Math.min(1.8, Math.max(0.6, z)) * 100) / 100; store.set('zoom', zoom); applyZoom(); toast('Yazı boyutu: %' + Math.round(zoom * 100)); }
@@ -3726,7 +3745,7 @@ var qrcode = function() {
   /* sıralama: <ol class="order"> doğru sırayla yazılır, karıştırılarak gösterilir */
   function mountOrder(ol) {
     const w = el('div', { class: 'order-w' });
-    ol.replaceWith(w); w._src = ol.outerHTML;
+    ol.replaceWith(w); w._src = ol.outerHTML; ol._sar = w;
     const build = () => {
       w.innerHTML = w._src;
       const list = $('ol', w);
@@ -3947,13 +3966,101 @@ var qrcode = function() {
   function initTrans(box) {
     const src = $('.src', box), model = $('.model', box);
     if (src && !src.dataset.l) src.dataset.l = box.dataset.dir === 'en-tr' ? 'EN' : 'TR';
-    if (!model) return;
+    const ta = el('textarea', { class: 'tr-ta', rows: 1, placeholder: box.dataset.dir === 'en-tr' ? 'Çevirinizi yazın…' : 'Your translation…', 'aria-label': 'Çeviri' });
+    if (!model) { if (src) src.after(ta); else box.append(ta); return; }   // öğrenci destesi: model çeviri yok
     if (!model.dataset.l) model.dataset.l = box.dataset.dir === 'en-tr' ? 'TR' : 'EN';
     model.hidden = true;
-    const ta = el('textarea', { class: 'tr-ta', rows: 1, placeholder: box.dataset.dir === 'en-tr' ? 'Çevirinizi yazın…' : 'Your translation…', 'aria-label': 'Çeviri' });
     const btn = el('button', { class: 'b', onclick: () => { model.hidden = !model.hidden; btn.textContent = model.hidden ? 'Show model answer' : 'Hide model answer'; } }, 'Show model answer');
     model.before(ta, el('div', { class: 'wbar' }, btn));
     box._show = () => { model.hidden = false; };
+  }
+
+  /* ---------------- öğrenci destesi (cevapsız) widget'ları ----------------
+     Yayındaki öğrenci sayfasında doğru cevap, model çeviri, kırmızı bayrak ve doğru sıra yoktur;
+     alıştırmalar yapılabilir ama denetlenmez (denetim derste telefonla, cevaplar yalnız hoca destesinde). */
+  const CEVAP_NOTU = 'Answers are checked in class — join with your phone.';
+  function bankaKur(box, ins, words) {
+    box.prepend(el('div', { class: 'bank' }, el('span', { class: 'wstat', style: 'align-self:center;margin-right:.3em' }, 'Word bank:'),
+      words.map(w => el('button', { class: 'chip', onclick: e => {
+        const target = (box._last && !box._last.value) ? box._last : ins.find(i => !i.value);
+        if (!target) return;
+        target.value = w; e.currentTarget.classList.add('used');
+        const nx = ins.find(i => !i.value); if (nx) nx.focus(); else box._last = null;
+      } }, w))));
+  }
+  function cMatch(box, reset) {
+    const sol = $$('.m-terimler > li', box).map(li => li.innerHTML), sag = $$('.m-tanimlar > li', box).map(li => li.innerHTML);
+    box.innerHTML = '';
+    const L = el('div', { class: 'm-col' }), R = el('div', { class: 'm-col' });
+    let sel = null, n = 0;
+    const left = sol.map(x => el('button', { class: 'm-item m-l', html: x })), right = sag.map(x => el('button', { class: 'm-item m-r', html: x }));
+    const tum = left.concat(right);
+    function click(b) {
+      if (b.classList.contains('done')) { const k = b.dataset.n; tum.forEach(x => { if (x.dataset.n === k) { x.classList.remove('done'); delete x.dataset.n; } }); return; }
+      const side = b.classList.contains('m-l') ? 'm-l' : 'm-r';
+      if (!sel || sel.classList.contains(side)) { if (sel) sel.classList.remove('sel'); sel = b; b.classList.add('sel'); return; }
+      const a = sel; sel = null; a.classList.remove('sel'); n++;
+      [a, b].forEach(x => { x.classList.add('done'); x.dataset.n = n; x.style.setProperty('--hue', (n * 53 + 120) % 360); });
+    }
+    tum.forEach(b => b.addEventListener('click', () => click(b)));
+    left.forEach(b => L.append(b)); right.forEach(b => R.append(b));
+    box.append(el('div', { class: 'm-grid' }, L, R), el('div', { class: 'wbar' }, el('span', { class: 'wstat' }, CEVAP_NOTU), el('button', { class: 'b', onclick: reset }, 'Reset')));
+  }
+  function cMcq(box) {
+    const opts = $$(':scope > ul > li, :scope > ol > li', box);
+    opts.forEach((li, i) => { li.prepend(el('span', { class: 'letter' }, 'abcdefg'[i] + ')')); li.tabIndex = 0; li.addEventListener('click', () => opts.forEach(x => x.classList.toggle('secili', x === li))); });
+  }
+  function cQuiz(box) { if ($$('.mcq', box).length) box.append(el('div', { class: 'wbar', style: 'grid-column:1/-1;margin-top:0' }, el('span', { class: 'wstat' }, CEVAP_NOTU))); }
+  function cTF(list) {
+    $$(':scope > li', list).forEach(li => {
+      const t = el('span', { class: 'tf-txt' }); while (li.firstChild) t.append(li.firstChild);
+      const btns = ['True', 'False'].map(v => el('button', { class: 'b', onclick: e => btns.forEach(b => b.classList.toggle('on', b === e.currentTarget)) }, v));
+      li.append(el('div', { class: 'tf-row' }, t, el('span', { class: 'tf-btns' }, btns)));
+    });
+    list.after(el('div', { class: 'wbar' }, el('span', { class: 'wstat' }, CEVAP_NOTU)));
+  }
+  function cGap(box, reset) {
+    box.innerHTML = box.innerHTML.replace(/\[\[(.*?)\]\]/g, () => '<input class="gapin" size="9" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="boşluk">');
+    const ins = $$('input.gapin', box);
+    ins.forEach(i => i.addEventListener('focus', () => { box._last = i; }));
+    if (box.dataset.bank && box.dataset.bank !== 'auto') bankaKur(box, ins, box.dataset.bank.split(';').map(x => x.trim()).filter(Boolean));
+    box.append(el('div', { class: 'wbar' }, el('button', { class: 'b', onclick: reset }, 'Clear'), el('span', { class: 'wstat' }, CEVAP_NOTU)));
+  }
+  function cOrder(ol) {
+    const w = el('div', { class: 'order-w' });
+    ol.replaceWith(w); ol._sar = w; w.append(ol);
+    $$(':scope > li', ol).forEach(li => {
+      const t = el('span', { class: 'o-txt' }); while (li.firstChild) t.append(li.firstChild);
+      li.append(el('span', { class: 'o-handle', 'aria-hidden': 'true' }, '⋮⋮'), t, el('span', { class: 'o-btns' },
+        el('button', { class: 'ob', 'aria-label': 'Yukarı taşı', onclick: () => { const p = li.previousElementSibling; if (p) ol.insertBefore(li, p); } }, '▲'),
+        el('button', { class: 'ob', 'aria-label': 'Aşağı taşı', onclick: () => { const nx = li.nextElementSibling; if (nx) ol.insertBefore(nx, li); } }, '▼')));
+    });
+    w.append(el('div', { class: 'wbar' }, el('span', { class: 'wstat' }, CEVAP_NOTU)));
+  }
+  function cSort(box, reset) {
+    const cols = (box.dataset.cols || 'A|B').split('|');
+    const items = $$('li', box).map(li => li.innerHTML);
+    box.innerHTML = '';
+    const pool = el('div', { class: 's-pool' });
+    const colEls = cols.map((c, ci) => el('div', { class: 's-col s-col' + ci }, el('div', { class: 's-head' }, c), el('div', { class: 's-drop' })));
+    items.forEach(x => {
+      const btns = el('div', { class: 's-btns' });
+      const card = el('div', { class: 's-card' }, el('div', { class: 's-txt', html: x }), btns);
+      cols.forEach((c, ci) => btns.append(el('button', { class: 'b', onclick: () => $('.s-drop', colEls[ci]).append(card) }, '→ ' + c)));
+      pool.append(card);
+    });
+    box.append(pool, el('div', { class: 's-cols', style: '--n:' + cols.length }, colEls), el('div', { class: 'wbar' }, el('span', { class: 'wstat' }, CEVAP_NOTU), el('button', { class: 'b', onclick: reset }, 'Reset')));
+  }
+  function cSpot(box) { box.append(el('p', { class: 'wstat', style: 'margin-top:.6rem' }, '🚩 The red flags are found in class — on your phone.')); }
+
+  /* ev ödevi kutusu: QR + adres (öğrenci numarasıyla giriş → Homework) */
+  function odevKutusu(box) {
+    if (!CANLI) return;
+    const host = CANLI.replace(/^https?:\/\//, '');
+    box.innerHTML = '';
+    box.append(el('div', { class: 'odev-qr', html: qrSvg(CANLI + '/') }),
+      el('div', null, el('b', null, '📚 Submit your homework online'), el('p', { class: 'small' }, 'Scan the QR code or open ', el('b', null, host), ', log in with your student number and open the ', el('b', null, 'Homework'), ' tab. You can update your text until the deadline.'),
+        el('p', { class: 'small muted', lang: 'tr' }, 'Ödevini çevrim içi gönder: QR’ı okut ya da adresi aç, öğrenci numaranla gir, “Homework” sekmesinde yaz.')));
   }
 
   /* takım yarışması */
@@ -4049,7 +4156,7 @@ var qrcode = function() {
   const canli = { kod: null, jeton: null, url: '', ws: null, durum: null, wsHata: 0, yoklaT: null, kapatildi: false };
   const lvW = [];            // telefona gönderilebilen etkinlikler
   const lvYarismalar = [];   // takım yarışmaları (soru başına tur)
-  const PUANLI_TUR = new Set(['set', 'bosluk']);
+  const PUANLI_TUR = new Set(['set', 'bosluk', 'sira', 'isaret']);
   const txt = n => (n ? n.textContent.replace(/\s+/g, ' ').trim() : '');
   const slaytBaslik = s => txt(s.querySelector('h2') || s.querySelector('h1'));
   function canliHazir() { return !!(canli.kod && canli.jeton && !STUDENT); }
@@ -4065,8 +4172,9 @@ var qrcode = function() {
   }
   function anahtarKaydet(a, hatirla) { try { sessionStorage.setItem('ehm2013:anahtar', a); } catch (e) { /* yok say */ } if (hatirla) store.set('anahtar', { k: a, t: Date.now() }); }
   function anahtarSil() { try { sessionStorage.removeItem('ehm2013:anahtar'); } catch (e) { /* yok say */ } store.del('anahtar'); }
-  const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  // (bildirim olarak tanımlı: kurulumdan önce, dosyanın başında da çağrılır)
   async function paketCoz(a) {
+    const b64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
     const p = document.getElementById('hoca-paket'); if (!p) return null;
     const j = JSON.parse(p.textContent);
     const km = await crypto.subtle.importKey('raw', new TextEncoder().encode(a), 'PBKDF2', false, ['deriveKey']);
@@ -4075,25 +4183,15 @@ var qrcode = function() {
     const akis = new Blob([duz]).stream().pipeThrough(new DecompressionStream('gzip'));
     return JSON.parse(await new Response(akis).text());
   }
-  let paketAcik = !SIFRELI;
-  function paketUygula(p) {
-    if (paketAcik) return;
-    paketAcik = true;
-    Object.entries(p.notlar || {}).forEach(([i, h]) => { if (slides[+i]) slides[+i]._notes = h; });
-    $$('.quizshow.kilitli').forEach(ph => {
-      const h = (p.yarisma || {})[ph.dataset.kilit]; if (!h) return;
-      const t = document.createElement('div'); t.innerHTML = h;
-      const yeni = t.firstElementChild; if (!yeni) return;
-      yeni.dataset.eid = ph.dataset.eid; ph.replaceWith(yeni); initQuizShow(yeni);
-    });
-  }
   async function hocaAc(a, hatirla, sessiz) {
     a = anahtarBicim(a);
     if (a.length < 9) { if (!sessiz) toast('Anahtar eksik'); return false; }
-    if (SIFRELI && !paketAcik) {
-      let p;
-      try { p = await paketCoz(a); } catch (e) { if (sessiz) anahtarSil(); else toast('Hoca anahtarı geçersiz'); return false; }
-      paketUygula(p);
+    if (SIFRELI && !HOCA_ACIK) {
+      // anahtarı doğrula, kaydet, sayfayı hoca destesiyle temiz kur
+      try { await paketCoz(a); } catch (e) { if (sessiz) anahtarSil(); else toast('Hoca anahtarı geçersiz'); return false; }
+      anahtarKaydet(a, hatirla);
+      location.reload();
+      return true;
     }
     anahtarKaydet(a, hatirla);
     if (STUDENT && !ZORUNLU_OGRENCI) { STUDENT = false; B.classList.remove('student'); if (store.get('notes', false)) B.classList.add('show-notes'); }
@@ -4101,16 +4199,35 @@ var qrcode = function() {
     if (!sessiz) toast('Hoca modu açık');
     return true;
   }
+  // OHS'deki gibi: anahtar yalnız bu parola alanına yazılır, adres çubuğuna hiç girmez.
+  // Form + gizli kullanıcı adı alanı: tarayıcının parola yöneticisi anahtarı kaydedip doldurabilsin.
   function hocaGirisi(sonra) {
-    const inp = el('input', { type: 'password', placeholder: 'XXXX-XXXX-XXXX-XXXX-XXXX', autocomplete: 'off', spellcheck: 'false', 'aria-label': 'Hoca anahtarı' });
+    const kul = el('input', { type: 'text', name: 'username', value: 'EHM2013 hoca', autocomplete: 'username', hidden: true, readonly: true });
+    const inp = el('input', { type: 'password', name: 'password', id: 'hoca-anahtar', placeholder: 'XXXX-XXXX-XXXX-XXXX-XXXX', autocomplete: 'current-password', spellcheck: 'false', autocapitalize: 'characters', 'aria-label': 'Hoca anahtarı' });
     const hat = el('input', { type: 'checkbox' });
-    const git = async () => { if (await hocaAc(inp.value, hat.checked)) { closeModal(); if (sonra) sonra(); } };
-    inp.addEventListener('keydown', e => { if (e.key === 'Enter') git(); });
-    openModal('🔑 Hoca girişi', el('div', null, el('label', null, 'Hoca anahtarı'), inp,
+    const goster = el('button', { type: 'button', class: 'b', onclick: () => { inp.type = inp.type === 'password' ? 'text' : 'password'; goster.textContent = inp.type === 'password' ? 'Göster' : 'Gizle'; } }, 'Göster');
+    const durumEl = el('p', { class: 'small', style: 'color:var(--no);font-weight:700;min-height:1.2em;margin:.4em 0 0' });
+    const dugme = el('button', { type: 'submit', class: 'b primary' }, 'Giriş');
+    const form = el('form', { autocomplete: 'on' }, kul, el('label', { for: 'hoca-anahtar' }, 'Hoca anahtarı'),
+      el('div', { class: 'row', style: 'margin-top:0;flex-wrap:nowrap' }, inp, goster),
       el('label', null, el('span', null, hat, ' Bu bilgisayarda 12 saat hatırla (yalnız kendi bilgisayarınızda)')),
-      el('div', { class: 'row' }, el('button', { class: 'b primary', onclick: git }, 'Giriş')),
-      el('p', { class: 'muted small' }, 'Anahtar hoca notlarını ve takım yarışmasını açar, canlı dersi başlatır. Sınıf bilgisayarında "hatırla"yı işaretlemeyin: sekme kapanınca anahtar silinir.')), 'giris');
+      el('div', { class: 'row' }, dugme), durumEl,
+      el('p', { class: 'muted small' }, 'Anahtar hoca notlarını ve takım yarışmasını açar, canlı dersi başlatır. Sınıf bilgisayarında "hatırla"yı işaretlemeyin: sekme kapanınca anahtar silinir. Kendi bilgisayarınızda tarayıcı anahtarı parola olarak kaydedebilir.'));
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      dugme.disabled = true; durumEl.textContent = '';
+      const ok = await hocaAc(inp.value, hat.checked, true);
+      dugme.disabled = false;
+      if (ok) { toast('Hoca modu açık'); closeModal(); if (sonra) sonra(); }
+      else { durumEl.textContent = 'Hoca anahtarı geçersiz.'; inp.select(); }
+    });
+    openModal('🔑 Hoca girişi', form, 'giris');
     setTimeout(() => inp.focus(), 60);
+  }
+  function hocaCikis() {
+    anahtarSil(); canliDur();
+    try { sessionStorage.clear(); } catch (e) { /* yok say */ }
+    location.reload();
   }
 
   /* --- sunucu bağlantısı --- */
@@ -4223,7 +4340,8 @@ var qrcode = function() {
       if (mini) { box.hidden = true; return; }
       box.hidden = false;
       box.append(el('div', { class: 'lobi-bos' }, STUDENT
-        ? [el('p', { class: 'lead' }, '📱 Your teacher will show a QR code here.'), el('p', { class: 'muted' }, 'Scan it with your phone camera to join the live class.')]
+        ? [el('p', { class: 'lead' }, '📱 Your teacher will show a QR code here.'), el('p', { class: 'muted' }, 'Scan it with your phone camera to join the live class.'),
+          el('button', { class: 'lobi-hoca', onclick: () => hocaGirisi(() => canliBaslat(false)) }, 'Hoca girişi')]
         : [el('p', { class: 'lead' }, 'Canlı ders henüz başlamadı.'), el('button', { class: 'b primary big', onclick: () => canliBaslat(false) }, '📡 Canlı dersi başlat'),
           el('p', { class: 'muted small' }, 'Öğrenciler QR kodu okutup takma ad ve takım seçerek katılır. İnternet gerekir.')]));
       return;
@@ -4232,7 +4350,7 @@ var qrcode = function() {
     const host = canli.url.replace(/^https?:\/\//, '').replace(/\/?#.*$/, '');
     box.append(el('div', { class: 'lobi-qr', html: qrSvg(canli.url) }),
       el('div', { class: 'lobi-bilgi' },
-        el('p', { class: 'lobi-adim' }, mini ? 'Phone closed? Scan to rejoin.' : '① Scan the QR code  ② Pick a nickname  ③ Choose YOUR team'),
+        el('p', { class: 'lobi-adim' }, mini ? 'Phone closed? Scan to rejoin.' : '① Scan the QR code  ② Log in with your student number  ③ Choose YOUR team'),
         el('p', { class: 'muted small' }, 'or open ', el('b', null, host), ' and type the code:'),
         el('div', { class: 'lobi-kod' }, canli.kod),
         el('div', { class: 'lobi-takim' }, d.takimlar.map((t, i) => el('span', { class: 'chip-t sc' + i }, t + ' · ' + (d.takimSayilari[i] || 0)))),
@@ -4347,12 +4465,25 @@ var qrcode = function() {
         const h = $('h3', c); const mb = txt(h); if (h) h.remove();
         lvW.push({ el: b, eid: eid('r'), tur: 'okuma', veri: { baslik, metinBaslik: mb, paragraflar: $$('p', c).map(txt).filter(Boolean), sozluk: soz }, anahtar: {} });
       });
-      $$('.writepad', s).forEach(b => { if (!b.classList.contains('student-only')) lvW.push({ el: b, eid: eid('m'), tur: 'metin', veri: { baslik: '', alanlar: [baslik], minKelime: +b.dataset.minwords || 0 }, anahtar: {} }); });
+      $$('.writepad', s).forEach(b => { if (!b.classList.contains('student-only')) lvW.push({ el: b, eid: eid('m'), tur: 'metin', veri: { baslik: b.dataset.soru ? baslik : '', alanlar: [b.dataset.soru || baslik], minKelime: +b.dataset.minwords || 0 }, anahtar: {} }); });
       const tr = $$('.trans', s);
       if (tr.length) {
         const kap = tr[0].closest('.cols') || tr[0].parentElement;
         lvW.push({ el: kap, eid: eid('c'), tur: 'metin', alt: 'trans', veri: { baslik, alanlar: tr.map(t => (t.dataset.dir === 'en-tr' ? 'EN → TR: ' : 'TR → EN: ') + txt($('.src', t))), minKelime: 0 }, anahtar: {} });
       }
+      $$('.match', s).forEach(b => {
+        const ciftler = $$(':scope > .pair', b).map(p => $$(':scope > span', p).map(txt));
+        if (ciftler.length < 2) return;
+        const e = eid('e'), sira = tohumluKaristir(ciftler.map((_, i) => i), e);   // telefonda tanımlar bu sırayla
+        lvW.push({ el: b, eid: e, tur: 'set', alt: 'match', veri: { baslik, acilir: true, sorular: ciftler.map(c => ({ metin: c[0], secenekler: sira.map(j => ciftler[j][1]) })) },
+          anahtar: { dogru: ciftler.map((_, i) => sira.indexOf(i)), aciklama: [] } });
+      });
+      $$('ol.order', s).forEach(b => {
+        const ogeler = $$(':scope > li', b).map(txt);
+        const e = eid('o'), sira = tohumluKaristir(ogeler.map((_, i) => i), e);   // telefonda gösterilen sıra
+        lvW.push({ el: b, eid: e, tur: 'sira', veri: { baslik, ogeler: sira.map(i => ogeler[i]) }, anahtar: { dogru: sira } });
+      });
+      $$('.spot', s).forEach(b => { const p = isaretYuku(b); if (p) lvW.push({ el: b, eid: eid('f'), tur: 'isaret', veri: { baslik, parcalar: p.parcalar }, anahtar: { dogru: p.dogru, aciklama: p.aciklama } }); });
       $$('.quizshow', s).forEach((b, i) => { b.dataset.eid = 'w' + WEEK + '-s' + (si + 1) + '-qs' + i; });
     });
   }
@@ -4365,10 +4496,49 @@ var qrcode = function() {
       w.bar = el('div', { class: 'lvbar presenter' }, el('span', { class: 'lv-tag' }, '📡 CANLI'), acB, kapB, aciklaB, st);
       Object.assign(w, { st, acB, kapB, aciklaB });
       // ızgara (.cols) içindeki hücre sayısı değişmesin diye çubuk ve panel widget'la birlikte bir sarmalayıcıya girer
+      if (w.el._sar) w.el = w.el._sar;   // sıralama: <ol> kurulumda sarmalayıcıyla değişti
       const sar = el('div', { class: 'lv-sar' });
       w.el.before(sar); sar.append(w.bar, w.el);
-      if (w.tur === 'okuma' || w.tur === 'metin' || w.tur === 'bosluk') { w.panel = el('div', { class: 'lv-panel presenter' }); sar.append(w.panel); }
+      if (['okuma', 'metin', 'bosluk', 'sira', 'isaret'].includes(w.tur)) { w.panel = el('div', { class: 'lv-panel presenter' }); sar.append(w.panel); }
     });
+  }
+  /** Etkinlik kimliğine bağlı, her açılışta aynı karışım (telefonlarda aynı sıra; yeniden açınca cevaplar uyumlu). */
+  function tohumluKaristir(dizi, tohum) {
+    let x = hash(tohum) || 1;
+    const r = () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x ^= x << 5; x >>>= 0; return x / 4294967296; };
+    const a = dizi.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    if (a.length > 1 && a.every((v, i) => v === dizi[i])) a.push(a.shift());
+    return a;
+  }
+  /** Kırmızı bayrak metni → parçalar (bayraklar ayrı parça, diğer metin cümlelere bölünür). */
+  function isaretYuku(b) {
+    const tok = [];
+    (function yuru(n) {
+      for (const c of n.childNodes) {
+        if (c.nodeType === 3) tok.push({ t: c.textContent.replace(/\s+/g, ' ') });
+        else if (c.nodeType === 1) {
+          if (c.classList.contains('flag')) { tok.push({ t: c.textContent.replace(/\s+/g, ' ').trim(), f: true, w: c.dataset.why || '' }); continue; }
+          if (c.matches('.wbar, .spot-list, button, .e-btn')) continue;
+          const blok = /^(DIV|P|LI|BR|H\d)$/.test(c.tagName);
+          if (blok) tok.push({ nl: true });
+          yuru(c);
+          if (blok) tok.push({ nl: true });
+        }
+      }
+    })(b);
+    const parcalar = [], dogru = [], aciklama = {};
+    let duz = '';
+    const ekle = x => { if (!/[A-Za-z0-9ÇĞİÖŞÜçğıöşü]/.test(x) && parcalar.length) parcalar[parcalar.length - 1] += x; else parcalar.push(x); };
+    const bosalt = () => { const t = duz.trim(); duz = ''; if (t) (t.match(/[^.!?]+[.!?]*/g) || [t]).map(x => x.trim()).filter(Boolean).forEach(ekle); };
+    tok.forEach(x => {
+      if (x.nl) { bosalt(); if (parcalar.length && !parcalar[parcalar.length - 1].endsWith('\n')) parcalar[parcalar.length - 1] += '\n'; }
+      else if (x.f) { bosalt(); dogru.push(parcalar.length); if (x.w) aciklama[parcalar.length] = x.w; parcalar.push(x.t); }
+      else duz += x.t;
+    });
+    bosalt();
+    if (!dogru.length || parcalar.length < 2 || parcalar.length > 40) return null;
+    return { parcalar: parcalar.map(p => p.replace(/\n+$/, '\n')), dogru, aciklama };
   }
 
   /* --- canlı sonuçların çizimi --- */
@@ -4400,6 +4570,8 @@ var qrcode = function() {
     else if (w.tur === 'bosluk') boslukCiz(w, s);
     else if (w.tur === 'okuma') okumaCiz(w, s, d);
     else if (w.tur === 'metin') metinCiz(w, s);
+    else if (w.tur === 'sira') siraCizP(w, s);
+    else if (w.tur === 'isaret') isaretCizP(w, s);
   }
   const yuzde = (a, b) => (b ? Math.round(100 * a / b) : 0);
   function setCiz(w, s) {
@@ -4425,7 +4597,32 @@ var qrcode = function() {
         $('.s-txt', c).append(el('span', { class: 'lv-n ' + (o.dogruOran >= 70 ? 'lv-ok' : o.dogruOran >= 40 ? 'lv-orta' : 'lv-dusuk') }, '📱 ✓ ' + o.dogruOran + '%'));
       });
       if (s.dogru && g._show && !g._lvGoster) { g._lvGoster = true; g._show(); }
+    } else if (w.alt === 'match') {
+      $$('.m-l', g).forEach((b, i) => {
+        const o = s.sorular[i]; if (!o || !o.cevap) return;
+        b.append(el('span', { class: 'lv-n ' + (o.dogruOran >= 70 ? 'lv-ok' : o.dogruOran >= 40 ? 'lv-orta' : 'lv-dusuk') }, '📱 ✓ ' + o.dogruOran + '%'));
+      });
+      if (s.dogru && g._show && !g._lvGoster) { g._lvGoster = true; g._show(); }
     }
+  }
+  function siraCizP(w, s) {
+    w.panel.innerHTML = '';
+    if (!s || !s.konumlar) return;
+    w.panel.append(el('div', { class: 'lv-baslik' }, '📱 ' + s.cevaplayan + ' submissions · fully correct: ' + s.tamDogru),
+      el('div', { class: 'lv-yanlis' }, s.konumlar.map((k, i) => el('span', { class: 'lv-y' }, 'step ' + (i + 1) + ': ' + (k.dogruOran == null ? '–' : k.dogruOran + '%')))));
+    if (s.aciklandi && w.el._show && !w.el._lvGoster) { w.el._lvGoster = true; w.el._show(); }
+  }
+  function isaretCizP(w, s) {
+    const g = w.el;
+    $$('.lv-n', g).forEach(x => x.remove());
+    w.panel.innerHTML = '';
+    if (!s || !s.sayim) return;
+    const n = s.cevaplayan || 0, dogru = w.anahtar.dogru;
+    $$('.flag', g).forEach((f, k) => { const i = dogru[k]; if (i != null && n) f.after(el('span', { class: 'lv-n ' + (s.sayim[i] / n >= 0.7 ? 'lv-ok' : s.sayim[i] / n >= 0.4 ? 'lv-orta' : 'lv-dusuk') }, '📱 ' + yuzde(s.sayim[i], n) + '%')); });
+    const yanlis = s.sayim.map((c, i) => ({ c, i })).filter(x => x.c > 0 && !dogru.includes(x.i)).sort((a, b) => b.c - a.c).slice(0, 4);
+    w.panel.append(el('div', { class: 'lv-baslik' }, '📱 ' + n + ' submissions'),
+      yanlis.length ? el('div', { class: 'lv-yanlis' }, el('b', null, 'Also marked (not red flags): '), yanlis.map(x => el('span', { class: 'lv-y' }, '"' + w.veri.parcalar[x.i].trim().slice(0, 40) + '" ×' + x.c))) : null);
+    if (s.aciklandi && g._show && !g._lvGoster) { g._lvGoster = true; g._show(); }
   }
   function boslukCiz(w, s) {
     const g = w.el;
@@ -4465,15 +4662,16 @@ var qrcode = function() {
   }
 
   /* ---------------- kurulum ---------------- */
-  lvKaydet();
+  if (!COZUMSUZ) lvKaydet();
   $$('.flipcards').forEach(b => mount(b, initFlip));
-  $$('.match').forEach(b => mount(b, initMatch));
-  $$('.mcq').forEach(b => initMcq(b));
-  $$('.quiz').forEach(b => initQuiz(b));
-  $$('ol.tf').forEach(b => initTF(b));
-  $$('.gap').forEach(b => mount(b, initGap));
-  $$('ol.order').forEach(b => mountOrder(b));
-  $$('.sort').forEach(b => mount(b, initSort));
+  $$('.match').forEach(b => mount(b, COZUMSUZ ? cMatch : initMatch));
+  $$('.mcq').forEach(b => (COZUMSUZ ? cMcq(b) : initMcq(b)));
+  $$('.quiz').forEach(b => (COZUMSUZ ? cQuiz(b) : initQuiz(b)));
+  $$('ol.tf').forEach(b => (COZUMSUZ ? cTF(b) : initTF(b)));
+  $$('.gap').forEach(b => mount(b, COZUMSUZ ? cGap : initGap));
+  $$('ol.order').forEach(b => (COZUMSUZ ? cOrder(b) : mountOrder(b)));
+  $$('.sort').forEach(b => mount(b, COZUMSUZ ? cSort : initSort));
+  $$('.odev-kutu').forEach(b => odevKutusu(b));
   $$('.poll').forEach(b => mount(b, initPoll, wid(b, 'poll')));
   $$('.storm').forEach(b => mount(b, initStorm, wid(b, 'storm')));
   $$('.timer').forEach(b => initTimer(b));
@@ -4482,18 +4680,21 @@ var qrcode = function() {
   $$('.writepad').forEach(b => mount(b, initWrite, wid(b, 'write')));
   $$('.trans').forEach(b => initTrans(b));
   $$('.quizshow').forEach(b => { if (!b.classList.contains('kilitli')) initQuizShow(b); });
-  $$('.spot').forEach(b => initSpot(b));
+  $$('.spot').forEach(b => (COZUMSUZ ? cSpot(b) : initSpot(b)));
   $$('.pick').forEach(b => b.addEventListener('click', openPicker));
   $$('.go-teams').forEach(b => b.addEventListener('click', toggleTeams));
   renderScores();
   lvKur();
 
-  // Hoca anahtarı: #hoca=ANAHTAR (yer imi) adresten hemen silinir; kayıtlı anahtar sessizce denenir.
+  // Hoca anahtarı adresle KABUL EDİLMEZ (adres çubuğu, geçmiş ve yer imlerinde görünmesin). Eski bir
+  // "#hoca=" yer imi açılırsa parça hemen silinir ve kullanılmaz. Sekmede ya da (hatırla) 12 saat kayıtlı anahtar sessizce denenir.
   (() => {
-    const m = /(?:^#|&)hoca=([A-Za-z0-9-]+)/.exec(location.hash || '');
-    if (m) { try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* yok say */ } hocaAc(m[1], false, false); return; }
-    const k = anahtarAl();
-    if (k) hocaAc(k, false, true); else canliGeriYukle();
+    if (/(?:^#|&)hoca=/.test(location.hash || '')) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { /* yok say */ }
+      setTimeout(() => toast('Anahtar adres çubuğundan girilmez — 🔑 Hoca girişi'), 300);
+    }
+    // Yayın sürümünde hoca destesi zaten başta çözüldü; yerel hoca sürümünde anahtar yalnız canlı ders içindir.
+    if (!STUDENT) canliGeriYukle();
   })();
   lvCizHepsi();
 
@@ -4511,19 +4712,25 @@ var qrcode = function() {
     if (sums['1'] !== 45) issues.push('Ders 1 toplam ' + sums['1'] + ' dk');
     if (sums['2'] !== 45) issues.push('Ders 2 toplam ' + sums['2'] + ' dk');
     if (sums.break !== 15) issues.push('Mola toplam ' + sums.break + ' dk');
-    $$('.mcq').forEach((q, i) => { const n = $$(':scope > ul > li[data-ok], :scope > ol > li[data-ok]', q).length; if (n !== 1) issues.push('mcq#' + i + ' doğru şık sayısı ' + n); });
-    $$('.quizshow .qq').forEach((q, i) => { const n = $$('li[data-ok]', q).length; if (n !== 1) issues.push('quizshow soru#' + i + ' doğru şık ' + n); if ($$('li', q).length > 4) issues.push('quizshow soru#' + i + ' >4 şık'); });
-    $$('ol.tf > li').forEach((li, i) => { if (!/^[TF]$/i.test(li.dataset.a || '')) issues.push('tf#' + i + ' cevap yok'); });
-    $$('.sort').forEach((s, i) => { const n = (s.dataset.cols || '').split('|').length; $$('li', s).forEach(li => { const c = +li.dataset.c; if (!(c >= 0 && c < n)) issues.push('sort#' + i + ' sütun hatası'); }); });
-    $$('.match').forEach((m, i) => { $$('.pair', m).forEach(p => { if ($$(':scope > span', p).length !== 2) issues.push('match#' + i + ' çift hatası'); }); });
-    $$('.gap').forEach((g, i) => { if (!/\[\[.+?\]\]/.test(g.innerHTML)) issues.push('gap#' + i + ' boşluk yok'); });
+    if (COZUMSUZ) {
+      // öğrenci destesinde HİÇBİR cevap izi kalmamalı
+      if ($$('[data-ok], ol.tf > li[data-a], .sort li[data-c], .model, details.reveal, .flag, .match .pair, .qq, aside.notes').length) issues.push('öğrenci destesinde cevap izi var');
+      $$('.gap').forEach((g, i) => { if (/\[\[[^\]?]+\]\]/.test(g.innerHTML)) issues.push('gap#' + i + ' cevap içeriyor'); });
+    } else {
+      $$('.mcq').forEach((q, i) => { const n = $$(':scope > ul > li[data-ok], :scope > ol > li[data-ok]', q).length; if (n !== 1) issues.push('mcq#' + i + ' doğru şık sayısı ' + n); });
+      $$('.quizshow .qq').forEach((q, i) => { const n = $$('li[data-ok]', q).length; if (n !== 1) issues.push('quizshow soru#' + i + ' doğru şık ' + n); if ($$('li', q).length > 4) issues.push('quizshow soru#' + i + ' >4 şık'); });
+      $$('ol.tf > li').forEach((li, i) => { if (!/^[TF]$/i.test(li.dataset.a || '')) issues.push('tf#' + i + ' cevap yok'); });
+      $$('.sort').forEach((s, i) => { const n = (s.dataset.cols || '').split('|').length; $$('li', s).forEach(li => { const c = +li.dataset.c; if (!(c >= 0 && c < n)) issues.push('sort#' + i + ' sütun hatası'); }); });
+      $$('.match').forEach((m, i) => { $$('.pair', m).forEach(p => { if ($$(':scope > span', p).length !== 2) issues.push('match#' + i + ' çift hatası'); }); });
+      $$('.gap').forEach((g, i) => { if (!/\[\[.+?\]\]/.test(g.innerHTML)) issues.push('gap#' + i + ' boşluk yok'); });
+    }
     $$('.chart').forEach((c, i) => { try { const L = c.dataset.labels.split(',').length; JSON.parse(c.dataset.series).forEach(se => { if (se.values.length !== L) issues.push('chart#' + i + ' uzunluk'); }); } catch (e) { issues.push('chart#' + i + ' JSON'); } });
     return { issues, sums };
   }
   if (SELFTEST) {
     const res = { week: WEEK, slides: slides.length, plan: validation.sums, issues: validation.issues.slice(), widgets: {}, checks: [], overflow: [] };
     ['flipcards', 'match', 'mcq', 'ol.tf', 'gap', 'order-w', 'sort', 'poll', 'storm', 'timer', 'reading', 'chart', 'writepad', 'trans', 'quizshow', 'spot'].forEach(c => { res.widgets[c] = $$(c.includes('.') ? c : '.' + c).length; });
-    try {
+    if (!COZUMSUZ) try {
       $$('.gap').forEach((g, i) => { g._show(); const n = $$('input.gapin', g).length, ok = g._check(); if (ok !== n) res.checks.push('gap#' + i + ' ' + ok + '/' + n); });
       $$('.order-w').forEach((w, i) => { const n = $$('ol > li', w).length, ok = w._show(); if (ok !== n) res.checks.push('order#' + i + ' ' + ok + '/' + n); });
       $$('.match').forEach((m, i) => { m._show(); const n = $$('.m-l', m).length, d = $$('.m-l.done', m).length; if (n !== d) res.checks.push('match#' + i + ' ' + d + '/' + n); });
@@ -4548,9 +4755,14 @@ var qrcode = function() {
     ui('reading', () => $$('.reading').every(r => { const bs = $$('.r-ctl .b', r); bs[0].click(); bs[1].click(); return /words per minute/.test($('.r-res', r).textContent); }));
     ui('timer', () => $$('.timer').every(t => { t._start(); t._reset(); return /\d:\d\d/.test($('.t-disp', t).textContent); }));
     ui('quizshow', () => $$('.quizshow:not(.kilitli)').every(q => { const i = q._qs[0].ok; $$('.qs-o', q)[i].click(); return $$('.qs-o.ok', q).length === 1; }));
-    ui('spot', () => $$('.spot').every(s => { s._show(); return $$('.flag.found', s).length === $$('.flag', s).length; }));
-    ui('trans', () => $$('.trans').every(t => { t._show && t._show(); return !$('.model', t).hidden; }));
-    ui('tf', () => $$('ol.tf > li').every(li => { li._show(); return li.classList.contains('ok'); }));
+    if (!COZUMSUZ) {
+      ui('spot', () => $$('.spot').every(s => { s._show(); return $$('.flag.found', s).length === $$('.flag', s).length; }));
+      ui('trans', () => $$('.trans').every(t => { t._show && t._show(); return !$('.model', t).hidden; }));
+      ui('tf', () => $$('ol.tf > li').every(li => { li._show(); return li.classList.contains('ok'); }));
+    } else {
+      ui('cozumsuz-gap', () => $$('.gap input.gapin').length > 0 && $$('.gap .wbar .b').length > 0);
+      ui('cozumsuz-match', () => $$('.match .m-l').every(b => { b.click(); return true; }));
+    }
     slides.forEach((s, i) => { if (s.scrollHeight > s.clientHeight + 4) res.overflow.push((i + 1) + ':' + Math.round(100 * s.scrollHeight / s.clientHeight) + '%'); });
     res.errors = errors;
     const pre = el('pre', { id: 'selftest' }, JSON.stringify(res));
